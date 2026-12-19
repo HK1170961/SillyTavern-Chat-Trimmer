@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聊天精简 · SillyTavern</title>
+<link rel="stylesheet" href="/api/plugins/chat-trimmer/ui.css">
+<script defer src="/api/plugins/chat-trimmer/ui.js"></script>
+</head>
+<body>
+<main>
+<header><div><small>SILLYTAVERN &nbsp; / &nbsp; 聊天工具</small><h1>聊天精简</h1></div><a href="/">返回酒馆 ↗</a></header>
+<p class="intro">按原楼层保留消息。直接修改所选聊天，文件名与角色卡保持不变。</p>
+<section class="source">
+<div class="row"><h2>选择单人聊天</h2><button id="reload" class="plain">刷新列表</button></div>
+<div class="fields"><label>角色目录<select id="who"></select></label><label>聊天文件<select id="file"></select></label></div>
+<div id="stats" class="summary">正在读取目录…</div>
+</section>
+<div class="columns">
+<section>
+<h2>保留哪些楼层</h2>
+<div class="quick">
+<button id="hiddenCut" disabled>一键切割隐藏楼层</button>
+<p id="hiddenInfo">自动识别酒馆的隐藏标记，先预览再确认。</p>
+<label class="check" id="specialLine" hidden><input type="checkbox" id="includeSpecial">同时移除带隐藏标记的特殊消息</label>
+</div>
+<div id="modes" class="switch"><button id="recent" aria-pressed="true">最近 N 层</button><button id="ranges" aria-pressed="false">指定楼层</button></div>
+<div id="lastForm">
+<label>保留最后几层<input id="count" inputmode="numeric" type="number" min="1" step="1" value="50"></label>
+<label class="check"><input type="checkbox" id="first">另保留第 0 层（通常是开场白）</label>
+</div>
+<div id="rangeForm" hidden>
+<label>保留楼层或区间<textarea id="range" rows="3" maxlength="4000" placeholder="例如 0, 15-20, 100-120"></textarea></label>
+<p>编号从 #0 开始，包含区间两端。多个范围用逗号分隔，自动去重并按原顺序排列。</p>
+</div>
+<button class="primary" id="preview" disabled>预览精简结果</button>
+<p class="hint">只保留选中的消息，重新从 #0 编号。聊天头中的表格与变量保留当前状态，不会回滚到某一层。</p>
+</section>
+<section class="output">
+<h2>结果预览</h2>
+<div id="empty">选择范围后，预览保留条数、文件大小和首尾消息。预览不会写入文件。</div>
+<div id="result" hidden>
+<div id="numbers"></div>
+<div id="bar"><div></div></div>
+<p id="spans"></p>
+<div id="samples"></div>
+<button class="primary" id="apply">备份并精简原聊天</button>
+</div>
+</section>
+</div>
+<div id="notice" role="status" aria-live="polite"></div>
+<section><div class="row"><h2>恢复备份</h2><span id="backupCount"></span></div>
+<p>每次精简或恢复前，都会完整备份当前文件。备份仅存于服务器，不出现在聊天列表里。</p>
+<div id="history"></div>
+</section>
+<footer>操作前请先结束生成，并关闭其他打开该聊天的页面。操作后重新打开聊天，避免旧页面覆盖新内容。</footer>
+</main>
+<dialog id="confirm"><h2 id="question"></h2><p id="details"></p><p>确认其他设备和页面已停止编辑。操作前会自动备份，之后请重新打开聊天。</p><div class="row"><button id="cancel" autofocus>取消</button><button id="yes" class="primary">确认写入</button></div></dialog>
+</body></html>
