@@ -1,0 +1,10 @@
+{
+  "display_name": "聊天精简",
+  "loading_order": 90,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "author": "HK1170961",
+  "homePage": "https://github.com/HK1170961/SillyTavern-Chat-Trimmer",
+  "version": "1.0.0"
+}
